@@ -212,19 +212,19 @@
   /* ==========================================================
      5. ゲートの先にある道のり：内側に湾曲したギャラリー
         中央の枠がいちばん奥（小さく）、両端ほど手前（大きく）見える円筒の内側。
-        ゆっくり流れ続け、ドラッグ・スワイプ・スクロールで回る。各枠は EQ Platform の該当ステージへのリンク。
+        ゆっくり流れ続け、ドラッグ・スワイプ・スクロールで回る。各枠は株式会社Brifuのサイトへのリンク。
      ========================================================== */
   var gal = document.getElementById('jgal');
   var galScene = document.getElementById('jgal-scene');
   if (gal && galScene) {
-    var PF = 'https://abiertoworks-boop.github.io/eq-platform/';
+    var PF = 'https://abiertoworks-boop.github.io/brifu-site/';
     var STAGES6 = [
-      { k: 'STAGE 01', role: '入口', name: 'EQ Gate', text: 'EQとの出会いの入口。体験ワーク・勉強会・動画などに、無料でふれられる。', c: '#dd9a45', icon: 'gate', href: PF + '#stage-1', here: true },
-      { k: 'STAGE 02', role: '心の土台を育てる', name: 'EIA', text: '認識を自覚し、更新し続ける継続成長プログラム。', c: '#48a878', icon: 'eia', href: PF + '#stage-2' },
-      { k: 'STAGE 03', role: 'EQを使う力を育てる', name: 'EQ Skills', text: '感情リテラシーやコミュニケーション力を高める基礎プログラム。', c: '#4a7fd6', icon: 'skills', href: PF + '#stage-3' },
-      { k: 'STAGE 04', role: 'あり方・人間力を育てる', name: 'EQ Humanity', text: 'メタ認知や他者理解を通して、人格・人間力を高める。', c: '#8871c9', icon: 'humanity', href: PF + '#stage-4' },
-      { k: 'STAGE 05', role: '学んだEQを実践する', name: 'EQTM', text: '仲間と実践し、学びを日常の習慣にしていく場。', c: '#3d968a', icon: 'eqtm', href: PF + '#stage-5' },
-      { k: 'STAGE 06', role: '社会へ活かす', name: 'EQ Business Nexus', text: 'EQ認識理論を活かし、個人・企業・組織の課題解決に伴走する。', c: '#c98a9e', icon: null, href: PF + '#nexus' }
+      { k: 'STAGE 01', role: '入口', name: 'EQ Gate', text: 'EQとの出会いの入口。体験ワーク・勉強会・動画などに、無料でふれられる。', c: '#dd9a45', icon: 'gate', href: PF, here: true },
+      { k: 'STAGE 02', role: '心の土台を育てる', name: 'EIA', text: '認識を自覚し、更新し続ける継続成長プログラム。', c: '#48a878', icon: 'eia', href: PF },
+      { k: 'STAGE 03', role: 'EQを使う力を育てる', name: 'EQ Skills', text: '感情リテラシーやコミュニケーション力を高める基礎プログラム。', c: '#4a7fd6', icon: 'skills', href: PF },
+      { k: 'STAGE 04', role: 'あり方・人間力を育てる', name: 'EQ Humanity', text: 'メタ認知や他者理解を通して、人格・人間力を高める。', c: '#8871c9', icon: 'humanity', href: PF },
+      { k: 'STAGE 05', role: '学んだEQを実践する', name: 'EQTM', text: '仲間と実践し、学びを日常の習慣にしていく場。', c: '#3d968a', icon: 'eqtm', href: PF },
+      { k: 'STAGE 06', role: '社会へ活かす', name: 'EQ Business Nexus', text: 'EQ認識理論を活かし、個人・企業・組織の課題解決に伴走する。', c: '#c98a9e', icon: null, href: PF }
     ];
     var REP = 3, slides = [];
     for (var r = 0; r < REP; r++) {
@@ -233,7 +233,7 @@
         a.className = 'jslide';
         a.href = s.href; a.target = '_blank'; a.rel = 'noopener';
         a.style.setProperty('--c', s.c);
-        a.setAttribute('aria-label', s.name + '（EQ Platformの紹介ページを開く）');
+        a.setAttribute('aria-label', s.name + '（株式会社Brifuのサイトを開く）');
         if (r > 0) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
         a.innerHTML = (s.here ? '<span class="jslide__here">いまここ</span>' : '') +
           '<span class="jslide__art">' + (s.icon ? '<img src="images/stages/' + s.icon + '.png" alt="" loading="lazy">' : '<span class="jslide__mark"></span>') + '</span>' +
