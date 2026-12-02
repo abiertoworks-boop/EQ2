@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EQコアカード® 体験ページ — EQ Gate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/eq-phrase.css">
+<link rel="stylesheet" href="css/eq-card-games.css">
+<link rel="stylesheet" href="css/lock.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div id="eq-app">
+  <canvas id="core-canvas" aria-hidden="true"></canvas>
+
+  <main class="lock" data-orb="1" data-orb-k="0.5:4.4,0,-1.6,0.6,0.2,0.3">
+    <form class="lock__panel" id="lock-form" novalidate>
+      <p class="eyebrow">EQ Gate — Members</p>
+      <h1 class="lock__title">EQコアカード®<br>体験ページ</h1>
+      <p class="lock__lead">パスワードをお持ちの方の専用ページです。</p>
+
+      <label class="lock__label" for="lock-pass">パスワード</label>
+      <div class="lock__field">
+        <input class="field" id="lock-pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="lock__eye" type="button" id="lock-eye" aria-pressed="false">表示</button>
+      </div>
+      <p class="lock__msg" id="lock-msg" role="alert"></p>
+      <button class="btn lock__btn" type="submit" id="lock-btn"><span>ひらく</span></button>
+      <p class="lock__brand">株式会社Brifu</p>
+    </form>
+  </main>
+</div>
+
+<noscript><p class="lock__noscript">このページを見るには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+
+<script src="js/gate.js"></script>
+</body>
+</html>

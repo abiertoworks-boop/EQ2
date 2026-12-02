@@ -1,0 +1,45 @@
+/* パスワード画面（EQ Gate の色と書体をそのまま使う） */
+.lock{ position:relative; z-index:1; min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:40px 20px; }
+.lock[hidden]{ display:none; }
+.lock__panel{
+  width:min(420px,100%); padding:clamp(28px,5vw,44px) clamp(22px,4vw,40px); text-align:center; border-radius:var(--radius);
+  background:var(--glass-strong); border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 30px 70px -40px rgba(21,27,52,.55); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  animation:lockIn 1s var(--ease-out) both; transition:opacity .5s ease, transform .5s var(--ease-out), filter .5s;
+}
+@keyframes lockIn{ from{ opacity:0; transform:translateY(24px); filter:blur(6px); } to{ opacity:1; transform:none; filter:none; } }
+.lock__title{ font-size:clamp(1.55rem,4vw,1.95rem); line-height:1.5; }
+.lock__lead{ margin-top:.8rem; font-size:.88rem; color:var(--ink-2); }
+.lock__label{ display:block; margin-top:1.8rem; text-align:left; font-size:.8rem; color:var(--ink-3); }
+.lock__field{ position:relative; margin-top:.35rem; }
+.lock__field .field{ width:100%; min-height:50px; padding-right:5rem; font-size:16px; }
+.lock__eye{
+  position:absolute; right:6px; top:50%; transform:translateY(-50%); min-height:38px; padding:0 .9rem;
+  border:0; border-radius:999px; background:transparent; color:var(--ink-3); font-size:.76rem; cursor:pointer;
+}
+.lock__eye:hover, .lock__eye[aria-pressed="true"]{ color:var(--accent); }
+.lock__msg{ min-height:1.9em; margin-top:.5rem; font-size:.82rem; color:#b0473b; }
+.lock__btn{ width:100%; margin-top:.4rem; }
+.lock__brand{ margin-top:1.4rem; font-size:.72rem; letter-spacing:.08em; color:var(--ink-3); }
+.lock__panel.is-wrong{ animation:lockShake .45s ease; }
+@keyframes lockShake{ 20%{ transform:translateX(-9px); } 40%{ transform:translateX(8px); } 60%{ transform:translateX(-5px); } 80%{ transform:translateX(3px); } }
+.lock__panel.is-open{ opacity:0; transform:translateY(-18px) scale(1.02); filter:blur(8px); }
+.lock__noscript{ position:relative; z-index:2; text-align:center; padding:1rem; }
+
+/* 鍵を開けたあと：ヘッダーの「ページを閉じる」と、ページ内リンクの着地位置 */
+.nav button.btn--ghost{ font-family:inherit; }
+#menu, #cards, #games, #game-moshimo, #game-self{ scroll-margin-top:72px; }
+@media (max-width:560px){ .nav .btn{ white-space:nowrap; } }
+
+@media (prefers-reduced-motion: reduce){
+  .lock__panel, .lock__panel.is-wrong{ animation:none; }
+}
+
+/* ヒーローの見出し：EQ Gate より長いので少し小さくして、球体と重ねない */
+.hero__title--cards{ font-size:clamp(1.65rem,4.1vw,3.3rem); line-height:1.5; }
+
+/* スマホ：下の確認バーが縦につぶれないように、中身の幅で出す */
+.gm-fab{ width:max-content; }
+.gm-fab .btn{ white-space:nowrap; }
+/* スマホ：お題の枠は画面に貼り付けない（貼り付くと、カードが半分隠れる） */
+@media (max-width:560px){ .gm-bar{ position:static; } }
