@@ -43,3 +43,5 @@
 .gm-fab .btn{ white-space:nowrap; }
 /* スマホ：お題の枠は画面に貼り付けない（貼り付くと、カードが半分隠れる） */
 @media (max-width:560px){ .gm-bar{ position:static; } }
+/* 最後の導入文を中央にそろえる */
+.closing .lead{ margin-left:auto; margin-right:auto; }

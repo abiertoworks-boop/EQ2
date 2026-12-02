@@ -103,7 +103,6 @@
 
       ctx.fillStyle = '#6b7189'; ctx.font = '500 24px ' + SANS; ctx.textAlign = 'center';
       ctx.fillText(o.foot || '感情はあなたの心の道しるべ。', W / 2, footY + 20);
-      ctx.fillText('abiertoworks-boop.github.io/EQ2', W / 2, footY + 58);
       return c;
     });
   }
