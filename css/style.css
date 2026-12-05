@@ -44,6 +44,13 @@ body{
   background-attachment:fixed;
   overflow-x:hidden; font-feature-settings:"palt"; letter-spacing:.02em;
 }
+/* スマホで画面全体が左右に動かないように固定する（奥行きのあるカードの並び〈journey〉などが画面の外へはみ出すため）。
+   iPhone の Safari は body だけの指定では横の動きが止まらないので html にも付ける。clip はスクロールの仕組みをこわさない。
+   ページ自体は縦の動きとピンチ拡大だけ受け付け、カードの横スワイプは各カードの側で受け付ける */
+html{overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+html,body{touch-action:pan-y pinch-zoom}
+
 h1,h2,h3,h4{ font-family:var(--font-head); font-weight:500; margin:0; line-height:1.5; word-break:auto-phrase; }
 p{ margin:0; word-break:auto-phrase; }
 a{ color:inherit; }
