@@ -35,6 +35,10 @@
 
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+/* 左右の揺れを止める：iPhone の Safari は body だけの overflow-x では止まらないため html にも付ける（Brifuサイトと同じ処置） */
+html{ overflow-x:hidden; overscroll-behavior-x:none; }
+@supports (overflow:clip){ html, body{ overflow-x:clip; } }
+html, body{ touch-action:pan-y pinch-zoom; }
 body{
   margin:0; color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.95;
   background:
@@ -915,9 +919,13 @@ body{
 .workbadge{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem 1rem; margin:0 auto 1.2rem; }
 .workbadge__k{ padding:.7rem 1.8rem; border-radius:999px; background:linear-gradient(120deg,#3f78d0,#7a5cd6 55%,#d9772b); color:#fff; font-family:var(--font-head); font-size:clamp(1.15rem,2.4vw,1.7rem); letter-spacing:.08em; box-shadow:0 20px 40px -22px rgba(63,120,208,.8); }
 .workbadge__s{ font-size:.92rem; color:var(--ink-2); letter-spacing:.1em; }
-.wsteps{ list-style:none; margin:1.6rem auto 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; counter-reset:ws; }
-.wsteps li{ display:inline-flex; align-items:center; gap:.55rem; padding:.55rem 1.1rem .55rem .6rem; border-radius:999px; background:var(--glass-strong); border:1px solid rgba(255,255,255,.9); font-size:.92rem; box-shadow:0 14px 28px -22px rgba(21,27,52,.5); }
-.wsteps b{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; font-family:var(--font-en); font-size:.76rem; font-weight:500; }
+.wsteps{ list-style:none; margin:1.6rem auto 0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.6rem; max-width:1040px; }
+.wsteps li{ display:flex; align-items:center; justify-content:center; gap:.55rem; min-width:0; padding:.6rem .5rem; border-radius:6px; background:var(--glass-strong); border:1px solid rgba(255,255,255,.9); font-size:.92rem; line-height:1.4; white-space:nowrap; box-shadow:0 14px 28px -22px rgba(21,27,52,.5); }
+.wsteps b{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:4px; background:var(--navy); color:#fff; font-family:var(--font-en); font-size:.76rem; font-weight:500; }
+@media (max-width:700px){
+  .wsteps{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+  .wsteps li{ flex-direction:column; gap:.35rem; padding:.65rem .3rem; font-size:.82rem; }
+}
 #work .stages{ gap:clamp(20px,2.6vw,38px); }
 #work .stage3__art{ height:280px; }
 #work .stage3__art img{ height:244px; }
@@ -1016,5 +1024,12 @@ body{
 .nav .btn--sm.btn--ghost{ min-width:0; padding:.5rem 1.5rem; }
 .nav .btn--sm:not(.btn--ghost){ min-width:0; padding:.5rem 1.6rem; }
 @media (max-width:560px){ .nav{ gap:.35rem; } .nav .btn--sm, .nav .btn--sm.btn--ghost{ padding:.4rem .6rem; font-size:.68rem; min-height:34px; letter-spacing:0; } .brand__by{ display:none; } .brand__name{ white-space:nowrap; font-size:1rem; } }
+/* スマホ：ヘッダーが画面より広がって、ページ全体が左右に動かないようにする */
+@media (max-width:560px){
+  .site-header__inner{ gap:.5rem; }
+  .brand{ flex:none; }
+  .nav{ min-width:0; flex:0 1 auto; }
+  .nav .btn--sm, .nav .btn--sm.btn--ghost{ white-space:nowrap; padding:.4rem .5rem; font-size:.64rem; }
+}
 #journey.sec--veil2{ background:linear-gradient(to bottom, rgba(236,238,244,.6) 0, rgba(236,238,244,.6) 58%, rgba(236,238,244,0) 82%); padding-bottom:clamp(24px,4vw,48px); }
 #start{ padding-top:clamp(24px,4vw,48px); }

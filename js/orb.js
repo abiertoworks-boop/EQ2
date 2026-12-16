@@ -741,16 +741,19 @@
     var swayX = useKeys ? kv.sx * Math.sin(t * 0.42) * ms : 0;
     var swayZ = useKeys ? kv.sz * Math.sin(t * 0.31 + 1.3) * ms : 0;
     var baseX = useKeys ? kv.x : offsetX;
-    var wantX = (isSmall ? 0 : baseX + swayX) + hoverX + floatX + pointerTarget.y * 0.25;
+    /* スマホ：最初の画面では固定バーの下・中央に置き、スクロールするとデスクトップと同じ道すじで左右・奥行き・上下へ動く */
+    var mRamp = (isSmall && keys.length) ? Math.min(1, Math.max(0, window.scrollY / Math.max(1, viewH() * 0.9))) : 1;
+    if (capture) mRamp = 1;
+    var wantX = (isSmall ? (useKeys ? (baseX + swayX) * 0.3 * mRamp : 0) : baseX + swayX) + hoverX + floatX + pointerTarget.y * 0.25;
     group.position.x += (wantX - group.position.x) * (useKeys ? 0.08 : 0.04);
-    var wantY = (isSmall ? 2.25 : (useKeys ? kv.y : 0)) + floatY;
+    var wantY = (isSmall ? (useKeys ? 1.3 * (1 - mRamp) + kv.y * 0.6 : 2.25) : (useKeys ? kv.y : 0)) + floatY;
     group.position.y += (wantY - group.position.y) * 0.06;
 
     depthNow += (target.depth - depthNow) * 0.04;
     var breathZ = Math.sin(t * 0.21) * 0.9 * ms + Math.sin(t * 0.53) * 0.25 * ms;
     var wantZ = useKeys ? ((isSmall ? kv.z * 0.45 - 0.4 : kv.z) + swayZ + breathZ * 0.3 + depthNow) : (offsetZ + breathZ + depthNow);
     group.position.z += (wantZ - group.position.z) * (useKeys ? 0.08 : 0.035);
-    if (capture && useKeys) { group.position.set(isSmall ? 0 : baseX + swayX, wantY, wantZ); }
+    if (capture && useKeys) { group.position.set(isSmall ? (baseX + swayX) * 0.3 : baseX + swayX, wantY, wantZ); }
     if (useKeys) {
       baseOpacity = isSmall ? kv.op * (1 - 0.55 * Math.min(1, window.scrollY / Math.max(1, viewH()))) : kv.op;
       if (boostedTo === null) canvas.style.opacity = String(baseOpacity.toFixed(3));
