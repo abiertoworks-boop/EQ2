@@ -238,7 +238,7 @@
         <p class="result__cta-lead">この力について、くわしく知る</p>
         <div class="result__paths result__paths--cta">${card(r.main, true)}${card(r.sub, false)}</div>
         <div class="result__actions">
-          <a class="btn" href="https://abiertoworks-boop.github.io/brifu-site/service.html" target="_blank" rel="noopener">Brifuの4つの事業を見る <span class="arr">→</span></a>
+          <a class="btn" href="https://brifu.site/service.html" target="_blank" rel="noopener">Brifuの4つの事業を見る <span class="arr">→</span></a>
           <button class="diag__back" id="diagRetry" type="button">もう一度診断する</button>
         </div>
       </div>`;

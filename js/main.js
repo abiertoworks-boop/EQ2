@@ -217,7 +217,7 @@
   var gal = document.getElementById('jgal');
   var galScene = document.getElementById('jgal-scene');
   if (gal && galScene) {
-    var PF = 'https://abiertoworks-boop.github.io/brifu-site/';
+    var PF = 'https://brifu.site/';
     var STAGES6 = [
       { k: 'STAGE 01', role: '入口', name: 'EQ Gate', text: 'EQとの出会いの入口。体験ワーク・勉強会・動画などに、無料でふれられる。', c: '#dd9a45', icon: 'gate', href: PF, here: true },
       { k: 'STAGE 02', role: '心の土台を育てる', name: 'EIA', text: '認識を自覚し、更新し続ける継続成長プログラム。', c: '#48a878', icon: 'eia', href: PF },
