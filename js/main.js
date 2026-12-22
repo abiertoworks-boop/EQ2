@@ -223,7 +223,7 @@
       { k: 'LEARNING 01', role: 'EQプロを目指す', name: 'EQ Humanity', text: '自身の成長を土台に、他者の成長を支えるEQプロを育てる。', c: '#735ca0', icon: 'humanity', href: PF + '#humanity' },
       { k: 'LEARNING 02', role: '学ぶ・教える', name: 'EQ Academy', text: 'EQの知識・活用法・育成法を学び、仕事や教育に取り入れる。', c: '#287e8e', icon: 'skills', href: PF + '#academy' },
       { k: 'LEARNING 03', role: '学びと実践', name: 'EQTM', text: '学んだことを実践し、気づきを次の学びへ。自分自身のEQを高める。', c: '#2c774c', icon: 'eqtm', href: PF + '#eqtm' },
-      { k: 'LEARNING 04', role: 'ビジネスに活かす', name: 'EQ Business Nexus', text: '事業・組織に合わせて、課題が形になるまで個別に伴走する。', c: '#a05b28', icon: null, href: 'https://abiertoworks-boop.github.io/eq-business-nexus/' }
+      { k: 'LEARNING 04', role: 'ビジネスに活かす', name: 'EQ Business Nexus', text: '事業・組織に合わせて、課題が形になるまで個別に伴走する。', c: '#a05b28', icon: null, href: 'https://nexus.brifu.site/' }
     ];
     var REP = 4, slides = [];
     for (var r = 0; r < REP; r++) {
