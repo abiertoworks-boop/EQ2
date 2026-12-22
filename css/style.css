@@ -35,6 +35,13 @@
 
 *{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+/* スマホで画面全体が左右に動かないように固定する（奥行きのあるカードの並び〈journey〉などが画面の外へはみ出すため）。
+   iPhone の Safari は body だけの指定では横の動きが止まらないので html にも付ける。clip はスクロールの仕組みをこわさない。
+   ページ自体は縦の動きとピンチ拡大だけ受け付け、カードの横スワイプは各カードの側で受け付ける */
+html{overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+html,body{touch-action:pan-y pinch-zoom}
+
 body{
   margin:0; color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.95;
   background:
@@ -44,13 +51,6 @@ body{
   background-attachment:fixed;
   overflow-x:hidden; font-feature-settings:"palt"; letter-spacing:.02em;
 }
-/* スマホで画面全体が左右に動かないように固定する（奥行きのあるカードの並び〈journey〉などが画面の外へはみ出すため）。
-   iPhone の Safari は body だけの指定では横の動きが止まらないので html にも付ける。clip はスクロールの仕組みをこわさない。
-   ページ自体は縦の動きとピンチ拡大だけ受け付け、カードの横スワイプは各カードの側で受け付ける */
-html{overflow-x:hidden;overscroll-behavior-x:none}
-@supports (overflow:clip){html,body{overflow-x:clip}}
-html,body{touch-action:pan-y pinch-zoom}
-
 h1,h2,h3,h4{ font-family:var(--font-head); font-weight:500; margin:0; line-height:1.5; word-break:auto-phrase; }
 p{ margin:0; word-break:auto-phrase; }
 a{ color:inherit; }
@@ -1025,3 +1025,13 @@ body{
 @media (max-width:560px){ .nav{ gap:.35rem; } .nav .btn--sm, .nav .btn--sm.btn--ghost{ padding:.4rem .6rem; font-size:.68rem; min-height:34px; letter-spacing:0; } .brand__by{ display:none; } .brand__name{ white-space:nowrap; font-size:1rem; } }
 #journey.sec--veil2{ background:linear-gradient(to bottom, rgba(236,238,244,.6) 0, rgba(236,238,244,.6) 58%, rgba(236,238,244,0) 82%); padding-bottom:clamp(24px,4vw,48px); }
 #start{ padding-top:clamp(24px,4vw,48px); }
+
+/* ---------- 会員向け：パスワード付きのカードゲームページへの案内 ---------- */
+.locked{ max-width:640px; margin:clamp(48px,7vw,84px) auto 0; text-align:center; }
+.locked__en{ font-family:var(--font-en); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3); }
+.locked__title{ font-family:var(--font-head); font-size:clamp(1.3rem,2.4vw,1.75rem); line-height:1.6; margin-top:.4rem; }
+.locked__lead{ margin-top:.9rem; font-size:.92rem; line-height:2; color:var(--ink-2); }
+.locked__btn{ margin-top:1.5rem; }
+.locked__note{ margin-top:.9rem; font-size:.78rem; color:var(--ink-3); }
+.sp{ display:none; }
+@media (max-width:700px){ .sp{ display:inline; } .locked__btn{ width:100%; } }

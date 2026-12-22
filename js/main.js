@@ -217,16 +217,15 @@
   var gal = document.getElementById('jgal');
   var galScene = document.getElementById('jgal-scene');
   if (gal && galScene) {
-    var PF = 'https://brifu.site/';
+    /* 株式会社Brifuの4つの学び（名前・ひとこと・色は brifu.site に合わせている） */
+    var PF = 'https://brifu.site/service.html';
     var STAGES6 = [
-      { k: 'STAGE 01', role: '入口', name: 'EQ Gate', text: 'EQとの出会いの入口。体験ワーク・勉強会・動画などに、無料でふれられる。', c: '#dd9a45', icon: 'gate', href: PF, here: true },
-      { k: 'STAGE 02', role: '心の土台を育てる', name: 'EIA', text: '認識を自覚し、更新し続ける継続成長プログラム。', c: '#48a878', icon: 'eia', href: PF },
-      { k: 'STAGE 03', role: 'EQを使う力を育てる', name: 'EQ Skills', text: '感情リテラシーやコミュニケーション力を高める基礎プログラム。', c: '#4a7fd6', icon: 'skills', href: PF },
-      { k: 'STAGE 04', role: 'あり方・人間力を育てる', name: 'EQ Humanity', text: 'メタ認知や他者理解を通して、人格・人間力を高める。', c: '#8871c9', icon: 'humanity', href: PF },
-      { k: 'STAGE 05', role: '学んだEQを実践する', name: 'EQTM', text: '仲間と実践し、学びを日常の習慣にしていく場。', c: '#3d968a', icon: 'eqtm', href: PF },
-      { k: 'STAGE 06', role: '社会へ活かす', name: 'EQ Business Nexus', text: 'EQ認識理論を活かし、個人・企業・組織の課題解決に伴走する。', c: '#c98a9e', icon: null, href: PF }
+      { k: 'LEARNING 01', role: 'EQプロを目指す', name: 'EQ Humanity', text: '自身の成長を土台に、他者の成長を支えるEQプロを育てる。', c: '#735ca0', icon: 'humanity', href: PF + '#humanity' },
+      { k: 'LEARNING 02', role: '学ぶ・教える', name: 'EQ Academy', text: 'EQの知識・活用法・育成法を学び、仕事や教育に取り入れる。', c: '#287e8e', icon: 'skills', href: PF + '#academy' },
+      { k: 'LEARNING 03', role: '学びと実践', name: 'EQTM', text: '学んだことを実践し、気づきを次の学びへ。自分自身のEQを高める。', c: '#2c774c', icon: 'eqtm', href: PF + '#eqtm' },
+      { k: 'LEARNING 04', role: 'ビジネスに活かす', name: 'EQ Business Nexus', text: '事業・組織に合わせて、課題が形になるまで個別に伴走する。', c: '#a05b28', icon: null, href: 'https://abiertoworks-boop.github.io/eq-business-nexus/' }
     ];
-    var REP = 3, slides = [];
+    var REP = 4, slides = [];
     for (var r = 0; r < REP; r++) {
       STAGES6.forEach(function (s) {
         var a = document.createElement('a');
@@ -251,17 +250,18 @@
     var fixedJo = new URLSearchParams(location.search).get('jo');
     function layoutGal() {
       var small = window.innerWidth < 900;
-      var R = small ? 460 : 760, step = small ? 21 : 17;
+      /* 学びが4つなので、同じカードが並んで見えないよう間隔を広く取る */
+      var R = small ? 460 : 760, step = small ? 30 : 24;
       galScene.style.transform = 'translateZ(' + (R * 0.6) + 'px)';
       for (var i = 0; i < N; i++) {
         var pos = ((i - galOffset) % N + N) % N;
         if (pos > N / 2) pos -= N;
         var ang = pos * step;
         var el = slides[i];
-        if (Math.abs(ang) > 78) { el.style.visibility = 'hidden'; continue; }
+        if (Math.abs(ang) > 62) { el.style.visibility = 'hidden'; continue; }
         el.style.visibility = 'visible';
         el.style.transform = 'rotateY(' + (-ang) + 'deg) translateZ(' + (-R) + 'px)';
-        el.style.opacity = String(Math.max(0, Math.min(1, (78 - Math.abs(ang)) / 18)));
+        el.style.opacity = String(Math.max(0, Math.min(1, (62 - Math.abs(ang)) / 16)));
       }
     }
     function galScrollShift() {
